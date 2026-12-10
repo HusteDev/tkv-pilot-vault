@@ -1,0 +1,81 @@
+{
+  "$schema": "./schemas/vault-config.schema.json",
+  "schemaVersion": 1,
+  "sequence": 1,
+  "vaultId": "tkv-pilot",
+  "repository": {
+    "remoteName": "origin",
+    "branch": "main",
+    "expectedHost": "github.com",
+    "expectedRepoPath": "HusteDev/tkv-pilot-vault",
+    "gitCommitSigning": "disabled"
+  },
+  "obsidianSettings": {
+    "newLinkFormat": "relative",
+    "useMarkdownLinks": true,
+    "attachmentFolderPath": "attachments",
+    "alwaysUpdateLinks": true
+  },
+  "sync": {
+    "autoSyncEnabled": true,
+    "idleCommitDebounceSeconds": 45,
+    "periodicSyncIntervalSeconds": 300,
+    "maxPushRetries": 3,
+    "backoffInitialSeconds": 30,
+    "backoffMaxSeconds": 900,
+    "massChangeMaxFiles": 25,
+    "massChangeMaxPercent": 15,
+    "maxFileSizeBytes": 10485760,
+    "repoSizeWarnMb": 500,
+    "repoSizeErrorMb": 1500,
+    "blockedPatterns": [
+      ".exe",
+      ".dll",
+      ".dmg",
+      ".pkg",
+      ".msi",
+      ".zip",
+      ".tar.gz",
+      ".pem",
+      ".key",
+      ".p12",
+      ".pfx",
+      ".env",
+      ".env.*"
+    ],
+    "localOnlyFolders": [
+      "_drafts",
+      "personal"
+    ]
+  },
+  "updates": {
+    "releaseRepo": "HusteDev/tkv-pilot-release",
+    "releaseRefPrefix": "refs/tags/release/",
+    "checkIntervalHours": 1,
+    "allowAutoUpdateMinorPatch": true,
+    "requireConfirmationForMajor": true
+  },
+  "publishing": {
+    "confluence": {
+      "enabled": false,
+      "baseUrl": "https://confluence.corp.example.com",
+      "deploymentType": "datacenter",
+      "allowedSpaces": [
+        "ENG",
+        "OPS",
+        "ARCH"
+      ],
+      "requireTargetConfirmation": true,
+      "writeBackMetadata": true,
+      "prependOwnershipBanner": true,
+      "timeoutSeconds": 60
+    },
+    "docx": {
+      "enabled": true,
+      "defaultTemplateId": "corp-standard-v2",
+      "mandatoryClassificationFooter": true,
+      "defaultClassification": "Internal",
+      "timeoutSeconds": 90
+    }
+  }
+}

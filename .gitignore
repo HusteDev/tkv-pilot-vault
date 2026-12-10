@@ -1,0 +1,30 @@
+# --- Obsidian local state & personal configuration ---
+.obsidian/
+# Managed team plugins are installed/updated via signed .team-vault/plugin-manifest.<channel>.json.
+# Shared Obsidian editor keys (obsidianSettings) are reconciled in-place into .obsidian/app.json.
+
+# --- Local-only private & work-in-progress folders ---
+_drafts/*
+!_drafts/.gitkeep
+personal/*
+!personal/.gitkeep
+
+# --- Local exports & generated artifacts ---
+exports/
+*.docx.tmp
+~$*.docx
+
+# --- Defense-in-depth for local plugin state (canonical storage is <TKV_APP_DATA>) ---
+.tkv-local/
+*.tkv-conflict.*
+*.tkv-backup.*
+
+# --- OS & editor noise ---
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://internal.example.com/tkv/schemas/confluence-frontmatter.v1.schema.json",
+  "title": "Confluence Note Frontmatter Block",
+  "type": "object",
+  "required": ["confluence"],
+  "properties": {
+    "title": { "type": "string", "minLength": 1 },
+    "confluence": {
+      "type": "object",
+      "required": ["enabled"],
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "When false, the publish command shows a friendly 'not enabled' notice instead of a validation error."
+        },
+        "page_id": { "type": "string", "pattern": "^[0-9]+$" },
+        "space_key": { "type": "string", "pattern": "^[A-Za-z0-9_~-]+$" },
+        "parent_id": { "type": "string", "pattern": "^[0-9]+$" },
+        "page_title": { "type": "string", "minLength": 1 },
+        "last_published_version": { "type": "integer", "minimum": 1 },
+        "last_published_at": { "type": "string", "format": "date-time" },
+        "page_url": { "type": "string", "format": "uri", "pattern": "^https://" }
+      },
+      "if": {
+        "properties": { "enabled": { "const": true } },
+        "required": ["enabled"]
+      },
+      "then": {
+        "anyOf": [
+          { "required": ["page_id"] },
+          { "required": ["space_key", "parent_id"] }
+        ]
+      }
+    }
+  }
+}

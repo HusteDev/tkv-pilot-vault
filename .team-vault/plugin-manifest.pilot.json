@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "channel": "pilot",
+  "sequence": 1,
+  "generatedAt": "2026-12-10T10:21:23.207Z",
+  "expiresAt": "2027-03-10T10:21:23.207Z",
+  "minObsidianVersion": "1.6.0",
+  "managedPlugins": [
+    {
+      "id": "team-knowledge-vault",
+      "name": "Team Knowledge Vault",
+      "version": "0.1.0",
+      "previousVersion": null,
+      "releaseRef": "refs/tags/release/v0.1.0",
+      "required": true,
+      "assets": {
+        "main.js": {
+          "repoPath": "dist/plugin/main.js",
+          "sha256": "a9b7b1e3ad4c6e15e6be55273f2debeba9a1cebde1da67d438b5c83f0b2b3f65"
+        },
+        "manifest.json": {
+          "repoPath": "dist/plugin/manifest.json",
+          "sha256": "62a52baaa0c1c62c231b90fb3e2f011849bb78eab8ab8e60a33e83a6e5a2ddea"
+        },
+        "styles.css": {
+          "repoPath": "dist/plugin/styles.css",
+          "sha256": "36a561ce10823ad543c26122585713d8aeefe42ea8f77e6baeae4ecb74fa6891"
+        }
+      }
+    }
+  ],
+  "runtimeBinaries": {
+    "tkv-publisher": {
+      "version": "0.1.0",
+      "previousVersion": null,
+      "minPluginVersion": "0.1.0",
+      "supportedProtocolVersions": [
+        1
+      ],
+      "releaseRef": "refs/tags/release/v0.1.0",
+      "platforms": {
+        "win32-x64": {
+          "filename": "tkv-publisher-0.1.0-win32-x64.zip",
+          "repoPath": "dist/publisher/tkv-publisher-0.1.0-win32-x64.zip",
+          "entrypoint": "tkv-publisher/tkv-publisher.exe",
+          "sha256": "4027d6f29ca65e952d798f055dcdf560b6e6b160adae75e5479c6a43640541bd"
+        }
+      }
+    }
+  }
+}

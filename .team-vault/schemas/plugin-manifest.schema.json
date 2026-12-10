@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://internal.example.com/tkv/schemas/plugin-manifest.v1.schema.json",
+  "title": "Team Knowledge Vault Signed Per-Channel Plugin & Runtime Manifest",
+  "type": "object",
+  "required": ["schemaVersion", "channel", "sequence", "generatedAt", "minObsidianVersion", "managedPlugins", "runtimeBinaries"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "channel": { "type": "string", "enum": ["stable", "pilot"] },
+    "sequence": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991,
+      "description": "Strictly monotonic anti-replay counter signed inside plugin-manifest.<channel>.json.sig (R-3)."
+    },
+    "generatedAt": { "type": "string", "format": "date-time" },
+    "expiresAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Optional freshness bound after which clients reject this manifest."
+    },
+    "minObsidianVersion": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "managedPlugins": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "version", "releaseRef", "required", "assets"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "name": { "type": "string", "minLength": 1 },
+          "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+([-.][a-zA-Z0-9.]+)?$" },
+          "previousVersion": { "type": ["string", "null"] },
+          "releaseRef": { "type": "string", "pattern": "^refs/tags/release/.+$" },
+          "required": {
+            "type": "boolean",
+            "description": "True if auto-enabled in community-plugins.json; false if managed optional team plugin."
+          },
+          "assets": {
+            "type": "object",
+            "required": ["main.js", "manifest.json"],
+            "additionalProperties": { "$ref": "#/$defs/checksummedGitAsset" }
+          }
+        }
+      }
+    },
+    "runtimeBinaries": {
+      "type": "object",
+      "required": ["tkv-publisher"],
+      "additionalProperties": false,
+      "properties": {
+        "tkv-publisher": {
+          "type": "object",
+          "required": ["version", "minPluginVersion", "supportedProtocolVersions", "releaseRef", "platforms"],
+          "additionalProperties": false,
+          "properties": {
+            "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+([-.][a-zA-Z0-9.]+)?$" },
+            "previousVersion": { "type": ["string", "null"] },
+            "minPluginVersion": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+([-.][a-zA-Z0-9.]+)?$" },
+            "supportedProtocolVersions": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "type": "integer", "minimum": 1 },
+              "uniqueItems": true
+            },
+            "releaseRef": { "type": "string", "pattern": "^refs/tags/release/.+$" },
+            "platforms": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "win32-x64": { "$ref": "#/$defs/platformBinary" },
+                "darwin-arm64": { "$ref": "#/$defs/platformBinary" },
+                "darwin-x64": { "$ref": "#/$defs/platformBinary" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "checksummedGitAsset": {
+      "type": "object",
+      "required": ["repoPath", "sha256"],
+      "additionalProperties": false,
+      "properties": {
+        "repoPath": { "type": "string", "minLength": 1, "pattern": "^(?!/)[^.\\\\].*$" },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      }
+    },
+    "platformBinary": {
+      "type": "object",
+      "required": ["filename", "repoPath", "entrypoint", "sha256"],
+      "additionalProperties": false,
+      "properties": {
+        "filename": { "type": "string", "minLength": 1 },
+        "repoPath": { "type": "string", "minLength": 1, "pattern": "^(?!/)[^.\\\\].*$" },
+        "entrypoint": { "type": "string", "minLength": 1 },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      }
+    }
+  }
+}

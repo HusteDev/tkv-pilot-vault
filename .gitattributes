@@ -1,0 +1,20 @@
+# Enforce LF line endings in both the Git repository and working trees on Windows & macOS
+# (Prevents CRLF/LF phantom diffs; Obsidian Desktop and modern editors handle LF natively.)
+* text=auto eol=lf
+*.md text eol=lf diff=markdown
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.css text eol=lf
+
+# Binary attachments — prevent corrupt text merges
+# (Note: .zip and installer archives are blocked by pre-stage policy and intentionally omitted here.)
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.pdf binary
+*.docx binary
+*.xlsx binary
+*.pptx binary
